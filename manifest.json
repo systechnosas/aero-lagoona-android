@@ -1,0 +1,10 @@
+{
+  "name": "Aero Lagoona",
+  "description": "Frutiger Aero para Android: paisaje ecofuturista original, texto blanco, azul océano, agua y acentos aqua o lima. Diseñado para mejorar el contraste.",
+  "preview": "assets/aero-lagoon.png",
+  "readme": "README.md",
+  "usercss": "user.css",
+  "schemes": "color.ini",
+  "authors": [{"name": "SYSTECHNO", "url": "https://github.com/systechnosas"}],
+  "tags": ["frutiger-aero", "android", "dark", "aqua", "glass", "wallpaper"]
+}

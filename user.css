@@ -1,0 +1,9 @@
+/* Original wallpaper. Android's Marketplace discovers the raster URL in this
+   background-image declaration; the native app applies its own UI treatment. */
+body, .Root__top-container {
+  background-image: url("./assets/aero-lagoon.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
