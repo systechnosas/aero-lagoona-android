@@ -1,10 +1,48 @@
-{
-  "name": "Aero Lagoona",
-  "description": "Frutiger Aero para Android: paisaje ecofuturista original, texto blanco, azul océano, agua y acentos aqua o lima. Diseñado para mejorar el contraste.",
-  "preview": "assets/aero-lagoon.png",
-  "readme": "README.md",
-  "usercss": "user.css",
-  "schemes": "color.ini",
-  "authors": [{"name": "SYSTECHNO", "url": "https://github.com/systechnosas"}],
-  "tags": ["frutiger-aero", "android", "dark", "aqua", "glass", "wallpaper"]
-}
+[
+  {
+    "name": "Aero Lagoona",
+    "description": "Frutiger Aero para Android: paisaje ecofuturista original, texto blanco, azul océano, agua y acentos aqua o lima. Diseñado para mejorar el contraste.",
+    "preview": "assets/aero-lagoon.png",
+    "readme": "README.md",
+    "usercss": "user.css",
+    "schemes": "color.ini",
+    "authors": [
+      {
+        "name": "SYSTECHNO",
+        "url": "https://github.com/systechnosas"
+      }
+    ],
+    "tags": [
+      "frutiger-aero",
+      "android",
+      "dark",
+      "aqua",
+      "glass",
+      "wallpaper"
+    ]
+  },
+  {
+    "name": "Aero Lagoona Neon",
+    "description": "Frutiger Aero para Android con halo neón verde-turquesa, marco luminoso redondeado, paisaje original y paletas Aqua y Lima. Brillo estático.",
+    "preview": "assets/aero-lagoon-neon.png",
+    "readme": "README.md",
+    "usercss": "neon.css",
+    "schemes": "color.ini",
+    "authors": [
+      {
+        "name": "SYSTECHNO",
+        "url": "https://github.com/systechnosas"
+      }
+    ],
+    "tags": [
+      "frutiger-aero",
+      "android",
+      "dark",
+      "aqua",
+      "glass",
+      "wallpaper",
+      "neon",
+      "glow"
+    ]
+  }
+]

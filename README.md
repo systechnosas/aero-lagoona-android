@@ -24,3 +24,9 @@ La compatibilidad de la instalación en un teléfono requiere prueba real. Algun
 Si se necesita regresar a otro tema, se puede seleccionar un preset desde Appearance y reiniciar. Pegar el color.ini manualmente solo importa colores y puede quitar la imagen de fondo.
 
 Proyecto personalizado; no está afiliado a Spotify. No se ha asignado licencia de redistribución independiente.
+
+## Variante opcional: Aero Lagoona Neon (v1.1)
+
+Busca **Aero Lagoona Neon** en el Marketplace y selecciona Aqua o Lima. Utiliza un fondo original con un marco verde-turquesa luminoso y esquinas redondeadas. El brillo forma parte de la imagen, no está animado, y no rodea las tarjetas por separado. Para apreciar mejor el contorno, desactiva Blur background image. El recorte del fondo puede variar según el tamaño de la pantalla.
+
+El tema Aero Lagoona inicial conserva sus dos esquemas y su imagen sin modificaciones.

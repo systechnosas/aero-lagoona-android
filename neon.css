@@ -1,0 +1,8 @@
+/* Optional static neon variant. Android reads the raster background declaration. */
+body, .Root__top-container {
+  background-image: url("./assets/aero-lagoon-neon.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
