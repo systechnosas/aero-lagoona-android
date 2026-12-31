@@ -18,3 +18,11 @@ Open the settings of the installed UserCSS in Stylus. Choose an accent color, ba
 This release intentionally does not modify navigation geometry or try to simulate the Android app. Spotify's changing web markup, browser and device differences may cause partial styling. Tested only for CSS structure, not against a logged-in live web player. The original mobile theme and experimental native patch are unchanged.
 
 Independent community theme, not affiliated with Spotify. No account/subscription limitations, advertising, DRM or other protection mechanisms are changed.
+
+## Optional Aero Lagoona Touch (0.1.0)
+For users who can view their library only using Firefox's own desktop-site mode:
+- Leave the base Aero Lagoona Web theme installed.
+- Enable Desktop site in Firefox, then open [Install Aero Lagoona Touch](https://raw.githubusercontent.com/systechnosas/aero-lagoona-android/main/web/aero-lagoona-touch.user.css).
+- This independent CSS add-on matches desktop grid containers on portrait touchscreens. It gives the native library and main content a two-column layout, moves the open right panel into its own scrollable lower row, enlarges native controls, and adds a neon rim. Use Spotify's own library expand/collapse and right-panel close controls. Adjust available width in Stylus if necessary.
+- No change to the mobile web player's library availability. No spoofing, unlocking or rewriting requests. Disable only Touch if any layout or control becomes unusable. The base theme remains installed.
+- Experimental: CSS scope and safety checks passed; an automated generic layout fixture is included for later validation (the local browser executable was unavailable). Real mobile web-player behavior requires device testing. It is not a new Spotify client.

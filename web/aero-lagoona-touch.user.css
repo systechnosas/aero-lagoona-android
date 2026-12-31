@@ -1,0 +1,120 @@
+/* ==UserStyle==
+@name           Aero Lagoona Touch
+@namespace      github.com/systechnosas/aero-lagoona-android/touch
+@version        0.1.0
+@description    Optional portrait-touch layout for the existing Spotify desktop web player. Install with Aero Lagoona Web.
+@author         SYSTECHNO
+@homepageURL    https://github.com/systechnosas/aero-lagoona-android/tree/main/web
+@license        GPL-3.0-only
+@preprocessor   default
+@var text aero-touch-library "Ancho máximo biblioteca / Library width" 36vw
+@var text aero-touch-size    "Texto ampliado / Touch text size"        20px
+@var text aero-touch-control "Tamaño botones / Control size"           52px
+@var color aero-touch-neon   "Luz del marco / Neon frame"               #A6E64E
+==/UserStyle== */
+
+/* This optional style applies only to the already available desktop player
+   when a touchscreen is used in portrait. It does not change the user agent,
+   requests, account features, access restrictions or content. */
+@-moz-document domain("open.spotify.com") {
+    @media (orientation: portrait) and (any-pointer: coarse) {
+        /* Match a desktop grid only when both its actual panels are present.
+           Fallback supports the newer grid names alongside earlier classes. */
+        :is(.Root__top-container, div:has(> #Desktop_LeftSidebar_Id)):has(> :is(#Desktop_LeftSidebar_Id, .Root__nav-bar)):has(> :is(#main-view, .Root__main-view)) {
+            grid-template-columns: fit-content(var(--aero-touch-library)) minmax(0, 1fr) !important;
+            grid-template-rows: auto minmax(0, 1fr) auto auto !important;
+            grid-template-areas:
+                "global-nav global-nav"
+                "left-sidebar main-view"
+                "right-sidebar right-sidebar"
+                "now-playing-bar now-playing-bar" !important;
+            column-gap: 7px !important;
+            row-gap: 5px !important;
+        }
+
+        :is(.Root__top-container, div:has(> #Desktop_LeftSidebar_Id)):has(> :is(#Desktop_LeftSidebar_Id, .Root__nav-bar)):has(> :is(#main-view, .Root__main-view)) > :is(#global-nav-bar, .Root__globalNav, .Root__top-bar) {
+            grid-area: global-nav !important;
+            min-inline-size: 0 !important;
+            max-inline-size: 100%;
+        }
+
+        /* Keep Spotify's own expand/collapse button and its chosen library width.
+           The max-width is purely a visual cap, not a feature switch. */
+        :is(.Root__top-container, div:has(> #Desktop_LeftSidebar_Id)):has(> :is(#Desktop_LeftSidebar_Id, .Root__nav-bar)):has(> :is(#main-view, .Root__main-view)) > :is(#Desktop_LeftSidebar_Id, .Root__nav-bar) {
+            grid-area: left-sidebar !important;
+            min-inline-size: 0 !important;
+            max-inline-size: var(--aero-touch-library) !important;
+            min-block-size: 0 !important;
+        }
+
+        :is(.Root__top-container, div:has(> #Desktop_LeftSidebar_Id)):has(> :is(#Desktop_LeftSidebar_Id, .Root__nav-bar)):has(> :is(#main-view, .Root__main-view)) > :is(#main-view, .Root__main-view) {
+            grid-area: main-view !important;
+            min-inline-size: 0 !important;
+            min-block-size: 0 !important;
+            max-inline-size: 100% !important;
+        }
+
+        /* The native now-playing/queue/artist panel, when open, gets a row below
+           the library and main area rather than stealing their horizontal width.
+           All its content stays accessible by scrolling; native close controls remain. */
+        :is(.Root__top-container, div:has(> #Desktop_LeftSidebar_Id)):has(> :is(#Desktop_LeftSidebar_Id, .Root__nav-bar)):has(> :is(#main-view, .Root__main-view)) > :is(.Root__right-sidebar, #Desktop_RightSidebar_Id) {
+            grid-area: right-sidebar !important;
+            inline-size: 100% !important;
+            min-inline-size: 0 !important;
+            max-inline-size: 100% !important;
+            min-block-size: 0 !important;
+            max-block-size: 25dvh !important;
+            overflow-y: auto !important;
+        }
+
+        :is(.Root__top-container, div:has(> #Desktop_LeftSidebar_Id)):has(> :is(#Desktop_LeftSidebar_Id, .Root__nav-bar)):has(> :is(#main-view, .Root__main-view)) > :is(.Root__now-playing-bar, [data-testid="now-playing-bar"]) {
+            grid-area: now-playing-bar !important;
+            min-inline-size: 0 !important;
+            min-block-size: 0 !important;
+            block-size: auto !important;
+        }
+
+        /* Actual library rows and search retain native behavior. Only typography
+           and interactive targets are enlarged in the desktop touch layout. */
+        :is(#Desktop_LeftSidebar_Id, .Root__nav-bar) :is([role="row"] [data-encore-id="text"], .main-yourLibraryX-headerContent [data-encore-id="text"]) {
+            font-size: var(--aero-touch-size) !important;
+            line-height: 1.25;
+        }
+        :is(#Desktop_LeftSidebar_Id, .Root__nav-bar) :is([role="row"], .main-yourLibraryX-listItem) {
+            min-block-size: 65px !important;
+        }
+        :is(#Desktop_LeftSidebar_Id, .Root__nav-bar) :is(button[aria-label], button[data-testid]) {
+            min-block-size: var(--aero-touch-control);
+            min-inline-size: var(--aero-touch-control);
+        }
+
+        /* Existing player remains in Spotify's own native container. */
+        :is(#main:has(#Desktop_LeftSidebar_Id), #main:has(.Root__nav-bar)) :is([data-testid="now-playing-bar"], .Root__now-playing-bar) {
+            min-block-size: calc(var(--aero-touch-control) + 12px) !important;
+        }
+        :is(#main:has(#Desktop_LeftSidebar_Id), #main:has(.Root__nav-bar)) [data-testid="player-controls"] button {
+            min-block-size: var(--aero-touch-control) !important;
+            min-inline-size: var(--aero-touch-control) !important;
+        }
+        :is(#main:has(#Desktop_LeftSidebar_Id), #main:has(.Root__nav-bar)) [data-testid="control-button-playpause"] {
+            min-block-size: calc(var(--aero-touch-control) + 10px) !important;
+            min-inline-size: calc(var(--aero-touch-control) + 10px) !important;
+        }
+        :is(#main:has(#Desktop_LeftSidebar_Id), #main:has(.Root__nav-bar)) [data-testid="player-controls"] button > svg {
+            inline-size: 26px !important;
+            block-size: 26px !important;
+        }
+        :is(#main:has(#Desktop_LeftSidebar_Id), #main:has(.Root__nav-bar)) :is([data-testid="now-playing-widget"], [data-testid="now-playing-widget-v2"]) [data-encore-id="text"] {
+            font-size: var(--aero-touch-size) !important;
+        }
+
+        /* Independently adjustable glowing outline; no overlay, no interception. */
+        :is(#Desktop_LeftSidebar_Id, .Root__nav-bar, #main-view, .Root__main-view,
+            #Desktop_RightSidebar_Id, .Root__right-sidebar, .Root__now-playing-bar) {
+            border-radius: 17px !important;
+            box-shadow: inset 0 0 0 1.5px var(--aero-touch-neon),
+                        inset 0 0 12px color-mix(in srgb, var(--aero-touch-neon) 38%, transparent),
+                        0 0 7px color-mix(in srgb, var(--aero-touch-neon) 35%, transparent) !important;
+        }
+    }
+}
